@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>기록잇다 — 한마음장애인평생교육원</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="banner">
+      <div>
+        <h1>기록잇다</h1>
+        <p>한마음장애인평생교육원 · (주)사이 부설 · 오늘 30분을 3분으로</p>
+      </div>
+      <div class="badge">가상 데이터 시험본</div>
+    </header>
+    <div class="warnbar">
+      실존 이용자 이름·연락처·진단명을 넣지 마세요. 공식 문서번호·직인이 없는 초안입니다. 4차시 앱시트(출석·보관)를 대체하지 않습니다.
+    </div>
+
+    <section class="panel">
+      <h2>1. 문서 종류</h2>
+      <div class="seg" id="docType" role="tablist">
+        <button type="button" data-doc="official" aria-pressed="true">위탁·지자체 시행문</button>
+        <button type="button" data-doc="activity">주간활동일지</button>
+        <button type="button" data-doc="counsel">상담일지</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>2. 사업 유형 · 가상 사례</h2>
+      <div class="chips" id="bizType">
+        <button type="button" data-biz="day" aria-pressed="true">성인 주간활동</button>
+        <button type="button" data-biz="after">청소년 방과후</button>
+        <button type="button" data-biz="edu">평생교육</button>
+        <button type="button" data-biz="family">가족지원</button>
+      </div>
+      <div class="cases" id="cases" style="margin-top:10px"></div>
+    </section>
+
+    <section class="panel">
+      <h2>3. 사실만 고르거나 적기</h2>
+      <div class="grid">
+        <label class="field">작성일
+          <input id="date" type="date" />
+        </label>
+        <label class="field">작성자(가명)
+          <input id="writer" value="박담당" />
+        </label>
+        <label class="field">수신처 (시행문)
+          <select id="receiver">
+            <option>파주시청 사회복지 담당(자리)</option>
+            <option>경기도 지역사회서비스 담당(자리)</option>
+            <option>위탁 관리기관(자리)</option>
+            <option>직접 입력</option>
+          </select>
+        </label>
+        <label class="field">수신처 직접 입력
+          <input id="receiverCustom" placeholder="직접 입력일 때만" />
+        </label>
+        <label class="field">프로그램명
+          <input id="program" />
+        </label>
+        <label class="field">오늘 목표
+          <input id="goal" />
+        </label>
+        <label class="field">활동·참여
+          <select id="level">
+            <option>말로 안내</option>
+            <option>독립</option>
+            <option>부분 도움</option>
+            <option>전면 도움</option>
+          </select>
+        </label>
+        <label class="field">활동 영역
+          <select id="area">
+            <option>일상생활</option>
+            <option>여가</option>
+            <option>지역사회</option>
+            <option>자립·직업</option>
+            <option>학습</option>
+            <option>상담</option>
+          </select>
+        </label>
+        <label class="field">제공한 지원 (사실)
+          <textarea id="support" placeholder="무엇을 어떻게 도왔는지, 한두 문장"></textarea>
+        </label>
+        <label class="field">관찰한 사실
+          <textarea id="observe" placeholder="본 것만. 평가·진단은 적지 않음"></textarea>
+        </label>
+        <label class="field">이용자 반응
+          <textarea id="response"></textarea>
+        </label>
+        <label class="field">특이사항 (없으면 비움)
+          <textarea id="note"></textarea>
+        </label>
+        <label class="field">가족에게 전할 한 줄
+          <input id="family" placeholder="maum 잇다" />
+        </label>
+        <label class="field">다음 연결
+          <input id="next" placeholder="다음 회기·지역·직업·보호자" />
+        </label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>4. 초안</h2>
+      <label class="llm">
+        <input id="llmOn" type="checkbox" />
+        문장 다듬기(선택, 와이파이+키 있을 때만). 꺼두면 템플릿만 씁니다.
+        <input id="llmKey" type="password" placeholder="API 키 — 저장하지 않음" autocomplete="off" />
+      </label>
+      <div class="actions">
+        <button class="btn-main" id="btnDraft" type="button">초안 만들기</button>
+        <button class="btn-ok" id="btnHwpx" type="button">한글 파일 받기</button>
+        <button class="btn-ghost" id="btnCopy" type="button">복사</button>
+        <button class="btn-warn" id="btnClear" type="button">지우기</button>
+      </div>
+      <textarea id="preview" spellcheck="false" placeholder="초안 만들기를 누르면 여기에 나옵니다. 고친 뒤 한글 파일로 받을 수 있습니다."></textarea>
+      <div class="status" id="status"></div>
+    </section>
+  </div>
+  <script src="hwpx.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
